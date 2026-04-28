@@ -197,3 +197,90 @@ button:focus {
   top: -7px;
   left: -2px
 } 
+
+.view-btn {
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid #4A4E74;
+  color: #4A4E74;
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  transition: all 0.2s;
+}
+
+.view-btn:hover {
+  background-color: #4A4E74;
+  color: white;
+}
+
+.view-btn.active {
+  background-color: #4A4E74;
+  color: white;
+}
+
+.trash-buttons {
+  display: none;
+  gap: 4px;
+}
+
+.title:hover > .trash-buttons {
+  display: flex;
+}
+
+.restore-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.delete-permanent-btn {
+  opacity: 0.7;
+}
+
+.delete-permanent-btn:hover {
+  opacity: 1;
+}
+
+.editor--readonly {
+  position: relative;
+}
+
+.readonly-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(255, 200, 200, 0.9);
+  color: #8B0000;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  z-index: 100;
+}
+
+.gg-undo {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs,1));
+  width: 14px;
+  height: 14px;
+  border: 2px solid;
+  border-left-color: transparent;
+  border-radius: 100px
+}
+
+.gg-undo::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  top: -3px;
+  left: -1px;
+  transform: rotate(-45deg)
+}

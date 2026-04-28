@@ -10,9 +10,33 @@ export default function Sidebar(props) {
         onClick={() => props.setCurrentNoteId(note.id)}
       >
         <h4 className="text-snippet">{note.body.split('\n')[0]}</h4>
-        <button className="delete-btn" onClick={(e) => props.deleteNote(e, note.id)}>
-          <i className="gg-trash trash-icon"></i>
-        </button>
+        {props.currentView === 'notes' && (
+          <button 
+            className="delete-btn" 
+            onClick={(e) => props.moveToTrash(e, note.id)}
+            title="Move to Trash"
+          >
+            <i className="gg-trash trash-icon"></i>
+          </button>
+        )}
+        {props.currentView === 'trash' && (
+          <div className="trash-buttons">
+            <button 
+              className="restore-btn" 
+              onClick={(e) => props.restoreNote(e, note.id)}
+              title="Restore"
+            >
+              <i className="gg-undo"></i>
+            </button>
+            <button 
+              className="delete-btn delete-permanent-btn" 
+              onClick={(e) => props.deleteNotePermanently(e, note.id)}
+              title="Delete Permanently"
+            >
+              <i className="gg-trash trash-icon"></i>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   ));
@@ -21,7 +45,21 @@ export default function Sidebar(props) {
     <section className="pane sidebar">
       <div className="sidebar--header">
         <h3>Notes</h3>
-        <button className="new-note" onClick={props.newNote}>+</button>
+        <button 
+          className={`view-btn ${props.currentView === 'notes' ? 'active' : ''}`}
+          onClick={() => props.handleViewChange('notes')}
+        >
+          All Notes
+        </button>
+        <button 
+          className={`view-btn ${props.currentView === 'trash' ? 'active' : ''}`}
+          onClick={() => props.handleViewChange('trash')}
+        >
+          Trash
+        </button>
+        {props.currentView === 'notes' && (
+          <button className="new-note" onClick={props.newNote}>+</button>
+        )}
       </div>
       {noteElements}
     </section>
