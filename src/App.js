@@ -49,7 +49,15 @@ export default function App() {
       if (noteToTrash) {
         setTrashNotes(prevTrash => [noteToTrash, ...prevTrash]);
       }
-      return oldNotes.filter(note => note.id !== noteId);
+      const remainingNotes = oldNotes.filter(note => note.id !== noteId);
+      if (noteId === currentNoteId) {
+        if (remainingNotes.length > 0) {
+          setCurrentNoteId(remainingNotes[0].id);
+        } else {
+          setCurrentNoteId('');
+        }
+      }
+      return remainingNotes;
     });
   }
   
@@ -60,13 +68,31 @@ export default function App() {
       if (noteToRestore) {
         setNotes(prevNotes => [noteToRestore, ...prevNotes]);
       }
-      return oldTrash.filter(note => note.id !== noteId);
+      const remainingNotes = oldTrash.filter(note => note.id !== noteId);
+      if (noteId === currentNoteId && currentView === 'trash') {
+        if (remainingNotes.length > 0) {
+          setCurrentNoteId(remainingNotes[0].id);
+        } else {
+          setCurrentNoteId('');
+        }
+      }
+      return remainingNotes;
     });
   }
 
   function deleteNotePermanently(event, noteId) {
     event.stopPropagation();
-    setTrashNotes(oldTrash => oldTrash.filter(note => note.id !== noteId));
+    setTrashNotes(oldTrash => {
+      const remainingNotes = oldTrash.filter(note => note.id !== noteId);
+      if (noteId === currentNoteId && currentView === 'trash') {
+        if (remainingNotes.length > 0) {
+          setCurrentNoteId(remainingNotes[0].id);
+        } else {
+          setCurrentNoteId('');
+        }
+      }
+      return remainingNotes;
+    });
   }
   
   function findCurrentNote() {
